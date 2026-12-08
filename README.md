@@ -1,6 +1,6 @@
 # Serenity Zangetsu Sources
 
-Native anime, movie and series sources for Zangetsu. Current version: **0.2.9**.
+Native anime, movie and series sources for Zangetsu. Current version: **0.3.0**.
 
 ## Install or update
 
@@ -8,7 +8,9 @@ Native anime, movie and series sources for Zangetsu. Current version: **0.2.9**.
 https://raw.githubusercontent.com/Serenity-MIST/zangetsu-sources/main/index.json
 ```
 
-Refresh the repository and update installed sources to 0.2.9.
+Refresh the repository and update installed sources to 0.3.0. MovieBox is new in 0.3.0: install it from the repository list.
+
+**StreamPlay and CineStream have been removed in 0.3.0**, including their bundles and editable code. If already installed in Zangetsu, uninstall them in the app: changing this manifest cannot remotely uninstall them.
 
 **AnimeGG, AnimeDex and Videasy have been removed**, including their bundles and editable code. If already installed in Zangetsu, uninstall those sources in the app: changing this manifest cannot remotely uninstall them.
 
@@ -25,10 +27,11 @@ Anikoto, AnimeKai and AniWave now retain each site's English/Romaji names, prior
 | Anikoto | Anime, available sub/dub direct streams |
 | AnimeKai (Unoriginal) | Anime, available sub/dub direct streams |
 | AniWave (Unoriginal) | Anime, available sub/dub direct streams |
-| CineStream | Movies and series, VaPlayer routes |
-| StreamPlay | Movies and series, Vidlink and VaPlayer backends |
+| MovieBox | Movies and series, original and dubbed audio, up to 2160p, subtitles |
 
-No manga sources are included. StreamPlay is a native port of selected backends from Phisher98/Hexated StreamPlay, with Cinemeta catalogue and episode metadata. It does not include every Cloudstream backend, torrents, debrid or Android plugin screens. See [the 0.2.8 report](docs/streamplay-0.2.8.md).
+No manga sources are included.
+
+MovieBox is a native port of the CNCVerse MovieBox provider. Browsing, search and seasons use the MovieBox app catalogue; playback and subtitles use the MovieBox website. Each audio version MovieBox hosts (original, English, Hindi, Spanish, Portuguese and others) is listed as its own stream. MovieBox does not host every original: some Hollywood titles offer dubbed audio only.
 
 ## Verification
 
@@ -38,7 +41,7 @@ These are PC decoding checks, not a new phone/TV playback confirmation or an upt
 
 ## Settings
 
-Anime sources offer sub/dub selection, subtitle tracks, request timeout, home ordering and audio-language override. CineStream offers movies/series filtering, same-title preference and server selection. StreamPlay adds Fastest available, Vidlink and VaPlayer backend selection, quality labels, subtitle tracks and bounded CDN checks. Fastest available returns the first working backend rather than waiting for every backend. See [the 0.2.9 timeout report](docs/streamplay-0.2.9.md).
+Anime sources offer sub/dub selection, subtitle tracks, request timeout, home ordering and audio-language override. MovieBox offers movies/series filtering, original-only or all audio versions, subtitle tracks and request timeout.
 
 ## Development
 
@@ -49,7 +52,7 @@ node build.js
 node tests/tests.js
 node tests/settings-tests.js
 node tests/season-tests.js
-node tests/streamplay-tests.js
+node tests/moviebox-tests.js
 ```
 
-No package installation is required. Anime code and shared helpers retain Apache-2.0 licensing. The CineStream and StreamPlay bundles combine the relevant Apache-2.0 helpers with GPL-3.0-or-later catalog code. See [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and [LICENSE-GPL-3.0](LICENSE-GPL-3.0).
+No package installation is required. Anime code and shared helpers retain Apache-2.0 licensing. The MovieBox bundle combines the relevant Apache-2.0 helpers with GPL-3.0-or-later provider code. See [NOTICE.md](NOTICE.md), [LICENSE](LICENSE) and [LICENSE-GPL-3.0](LICENSE-GPL-3.0).

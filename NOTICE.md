@@ -48,3 +48,13 @@ Changes: native request and model contracts; current Vidlink qualities/captions 
 ## 0.2.9
 
 StreamPlay resolve timing was adjusted to fit Zangetsu's eight-second Auto Resolve budget: a shared request deadline, first successful backend, bounded parallel availability checks, short-lived metadata reuse, and language labels without additional playlist downloads. The existing backend request protocols and licences are unchanged. See docs/streamplay-0.2.9.md for verification scope.
+
+## MovieBox 0.3.0
+
+`moviebox-core.js` is adapted from [NivinCNC/CNCVerse-Cloud-Stream-Extension](https://github.com/NivinCNC/CNCVerse-Cloud-Stream-Extension), `MovieBoxProvider/src/main/kotlin/com/cncverse/MovieBoxProvider.kt` at the parent of commit `39858ac6319752331d9e6e08ea7cb93e2ab10a48` (the last public source, July 2026), which the repository then licensed under GPL version 3. Credit: NivinCNC and CNCVerse contributors.
+
+The modified `moviebox-core.js` and generated `serenity-moviebox.js` are distributed under **GPL-3.0-or-later**; see LICENSE-GPL-3.0.
+
+Changes made 9 December 2026: translated the request signing, catalogue rows, search, details, season lists and dubbed-audio handling into native JavaScript with locally implemented MD5 and HMAC-MD5; added a guest token, which the MovieBox API now requires. Playback and captions use the public MovieBox website endpoints (`/wefeed-h5api-bff/subject/play`, `/subject/caption` and `/detail`), because the app endpoint now returns only a short placeholder clip. Those endpoint names were identified from the published CNCVerse build; no code from that build is included. Removed the upstream advert page, Telegram pop-up, donation dialog and TMDB/Cinemeta enrichment. All corresponding editable source and build files are included in this repository.
+
+StreamPlay and CineStream code and bundles were removed in 0.3.0 at the repository owner's request. Their earlier credit entries and reports describe historical releases.
